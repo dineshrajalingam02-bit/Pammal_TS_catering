@@ -1,0 +1,19 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*-mail-config.php
+*.local.php
+
+# Export archives and duplicate deployment copy
+*.zip
+/kkv-mahal/
+
+# Local tooling and generated runtime files
+/node_modules/
+/.codex/
+/.agents/
+/.aws/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+DirectoryIndex index.html
+Options -Indexes -MultiViews
+RewriteEngine On
+
+# Recheck page HTML after deployments. Image content hashes create fresh URLs
+# when photos change, while older image URLs remain usable during upgrades.
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header always set Cache-Control "no-cache, must-revalidate"
+        Header unset Expires
+    </FilesMatch>
+    <FilesMatch "\.(png|jpe?g|webp|avif)$">
+        Header set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
+    <FilesMatch "\.[a-f0-9]{12}\.(png|jpe?g|webp|avif)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# Redirect only browser requests, never internal rewrites to HTML files.
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[?\s] [NC]
+RewriteRule ^index\.html$ /%1 [R=301,L,NE]
+
+RewriteCond %{THE_REQUEST} \s/+(.*/)?(venue|celebrations|amenities|gallery|contact|enquiry|thank-you)\.html[?\s] [NC]
+RewriteRule ^(venue|celebrations|amenities|gallery|contact|enquiry|thank-you)\.html$ /%1%2 [R=301,L,NE]
+
+# Keep relative links and assets correct by removing page trailing slashes.
+RewriteCond %{THE_REQUEST} \s/+(.*/)?(venue|celebrations|amenities|gallery|contact|enquiry|thank-you)/[?\s] [NC]
+RewriteRule ^(venue|celebrations|amenities|gallery|contact|enquiry|thank-you)/$ /%1%2 [R=301,L,NE]
+
+RewriteRule ^thank-you$ thank-you.php [L]
+RewriteRule ^(venue|celebrations|amenities|gallery|contact|enquiry)$ $1.html [L]

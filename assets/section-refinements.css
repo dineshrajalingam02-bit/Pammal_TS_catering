@@ -1,0 +1,64 @@
+/* Contact and client stories: retain the site's original palette and type. */
+.contact-refined{align-items:start;gap:64px}
+.contact-refined .contact-photo{height:100%;min-height:600px;max-height:850px}
+.contact-refined .contact-copy{min-width:0}
+.contact-refined h2{max-width:520px}
+.contact-refined .contact-intro{margin-bottom:28px;max-width:470px}
+.contact-addresses{margin:0;display:grid;gap:20px}
+.contact-address{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px}
+.contact-address>svg{color:var(--gold);margin-top:3px}
+.contact-address dt{font-size:11px;font-weight:600;color:var(--wine);margin-bottom:5px}
+.contact-address dd{margin:0;font-size:12px;line-height:1.8;color:#72665d;max-width:390px}
+.contact-phones{margin-top:28px;border-top:1px solid var(--line)}
+.contact-phone-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.contact-number{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--wine);white-space:nowrap;min-height:44px}
+.contact-number svg{color:var(--gold)}
+.contact-phone-actions{display:flex;gap:8px;align-items:center}
+.contact-phone-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;font-size:11px;font-weight:500;border:1px solid var(--line);color:var(--wine);background:transparent;transition:background .2s,border-color .2s}
+.contact-phone-action:hover{background:#f0e8dc;border-color:var(--gold)}
+.contact-phone-action.whatsapp{border-color:#c9b599;background:#f4eddf}
+.contact-refined .contact-actions{margin-top:26px;display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px}
+.contact-actions .button{gap:16px;padding:16px 20px}
+.contact-actions .text-link{white-space:nowrap;min-height:44px}
+.testimonials-section{border-top:1px solid var(--line)}
+.testimonials-section .section-heading{margin-bottom:38px}
+.testimonials-section .section-heading h2{max-width:650px}
+.testimonial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.testimonial-card{display:flex;flex-direction:column;padding:32px;background:#fffcf6;border:1px solid var(--line);min-width:0}
+.testimonial-mark{font-family:Georgia,serif;font-size:64px;line-height:.8;color:var(--gold);display:block;height:44px;margin-bottom:12px}
+.testimonial-card h3{font-size:29px;line-height:1.15;letter-spacing:-.35px;color:var(--wine);margin-bottom:18px;max-width:440px}
+.testimonial-card blockquote{margin:0 0 26px;flex:1}
+.testimonial-card blockquote p{font-size:13px;line-height:1.85;margin:0;color:#72665d}
+.testimonial-author{display:flex;gap:12px;align-items:center;padding-top:20px;border-top:1px solid var(--line)}
+.testimonial-author-rule{width:22px;height:1px;background:var(--gold);flex-shrink:0}
+.testimonial-author cite{font-style:normal;display:block}
+.testimonial-author strong{display:block;color:var(--wine);font-size:12px;font-weight:600;line-height:1.6}
+.testimonial-author small{display:block;color:#72665d;font-size:11px;line-height:1.7;margin-top:2px}
+@media(max-width:1050px){
+ .contact-refined{gap:36px}
+ .contact-phone-row{grid-template-columns:1fr;gap:2px}
+ .contact-phone-actions{padding-left:28px}
+ .testimonial-card{padding:26px}
+}
+@media(max-width:600px){
+ .contact-refined .contact-photo{height:320px;min-height:0;max-height:none}
+ .contact-refined{gap:32px}
+ .contact-refined h2{font-size:43px}
+ .contact-address dd{font-size:12px}
+ .contact-phone-row{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 0}
+ .contact-number{font-size:12px;gap:8px}
+ .contact-phone-actions{padding-left:0;gap:6px}
+ .contact-phone-action{padding:9px 10px;font-size:10px}
+ .contact-refined .contact-actions{gap:12px 22px}
+ .contact-actions .button{width:100%;justify-content:space-between}
+ .testimonial-grid{grid-template-columns:1fr;gap:18px}
+ .testimonials-section .section-heading{margin-bottom:28px}
+ .testimonial-card{padding:26px 24px}
+ .testimonial-card h3{font-size:28px}
+ .testimonial-card blockquote p{font-size:13px}
+}
+@media(max-width:360px){
+ .contact-phone-row{grid-template-columns:1fr;gap:2px}
+ .contact-phone-actions{padding-left:26px}
+}
+@media(prefers-reduced-motion:reduce){.contact-phone-action{transition:none}}
